@@ -1,14 +1,9 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const pop = Poppins({
+  weight: ["300", "400"],
 });
 
 export const metadata = {
@@ -18,11 +13,66 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${pop.className} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Toaster
+          position="top-center"
+          reverseOrder={false}
+          gutter={10}
+          containerStyle={{
+            top: 20,
+            right: 20,
+          }}
+          toastOptions={{
+            duration: 3500,
+
+            style: {
+              background: "#142D2A",
+              color: "#FFFFFF",
+              border: "1px solid #294440",
+              borderRadius: "12px",
+              padding: "14px 16px",
+              fontSize: "13px",
+              fontWeight: 500,
+              maxWidth: "380px",
+              boxShadow: "0 8px 24px rgba(20, 45, 42, 0.22)",
+            },
+
+            success: {
+              duration: 3000,
+              style: {
+                borderLeft: "4px solid #34D399",
+              },
+              iconTheme: {
+                primary: "#34D399",
+                secondary: "#142D2A",
+              },
+            },
+
+            error: {
+              duration: 4500,
+              style: {
+                borderLeft: "4px solid #F87171",
+              },
+              iconTheme: {
+                primary: "#F87171",
+                secondary: "#142D2A",
+              },
+            },
+
+            loading: {
+              style: {
+                borderLeft: "4px solid #5EEAD4",
+              },
+              iconTheme: {
+                primary: "#5EEAD4",
+                secondary: "#294440",
+              },
+            },
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
